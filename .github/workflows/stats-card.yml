@@ -20,7 +20,7 @@ jobs:
       # self-host github-readme-stats: the public instance is rate-limited from runner IPs
       - run: |
           git clone --depth 1 https://github.com/anuraghazra/github-readme-stats.git /tmp/grs
-          cd /tmp/grs && npm install --omit=dev
+          cd /tmp/grs && npm install --omit=dev --ignore-scripts
           nohup node express.js > /tmp/grs.log 2>&1 &
           for _ in $(seq 30); do curl -fs localhost:9000 >/dev/null && break; sleep 1; done
         env:
