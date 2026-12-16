@@ -5,7 +5,7 @@ set -euo pipefail
 user="${GITHUB_USER:-Ivez-pop}"
 out="${1:-dist}"
 mkdir -p "$out"
-base="https://github-readme-stats.vercel.app/api?username=$user&show_icons=true&count_private=true&include_all_commits=true&hide_border=true"
+base="${STATS_BASE:-https://github-readme-stats.vercel.app}/api?username=$user&show_icons=true&count_private=true&include_all_commits=true&hide_border=true"
 
 patch() { # in -> out
   python3 - "$1" "$2" <<'PY'

@@ -17,9 +17,19 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # self-host github-readme-stats: the public instance is rate-limited from runner IPs
+      - run: |
+          git clone --depth 1 https://github.com/anuraghazra/github-readme-stats.git /tmp/grs
+          cd /tmp/grs && npm install --omit=dev
+          nohup node express.js > /tmp/grs.log 2>&1 &
+          for _ in $(seq 30); do curl -fs localhost:9000 >/dev/null && break; sleep 1; done
+        env:
+          PAT_1: ${{ secrets.STATS_PAT || secrets.GITHUB_TOKEN }}
+
       - run: scripts/stats-card.sh dist
         env:
           GITHUB_USER: ${{ github.repository_owner }}
+          STATS_BASE: http://localhost:9000
 
       - uses: crazy-max/ghaction-github-pages@v3.1.0
         with:
