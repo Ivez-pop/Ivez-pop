@@ -28,6 +28,7 @@ fetch() { # name, query -> patched svg
     curl -fsS -m 60 "$base&$2" -o "$out/$1.raw" && grep -q level-rank-icon "$out/$1.raw" && break
     sleep 10
   done
+  grep -q level-rank-icon "$out/$1.raw" || { echo "no rank in card; response:" >&2; sed 's/<[^>]*>//g' "$out/$1.raw" | grep -v '^\s*$' >&2; exit 1; }
   patch "$out/$1.raw" "$out/$1.svg"
   rm "$out/$1.raw"
 }
