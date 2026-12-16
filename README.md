@@ -53,6 +53,8 @@ Backend and distributed systems. I build event-driven pipelines with Kafka and S
         <source media="(prefers-color-scheme: light)" srcset="https://github-readme-stats.vercel.app/api?username=Ivez-pop&show_icons=true&count_private=true&include_all_commits=true&theme=default&hide_border=true" />
         <img src="https://github-readme-stats.vercel.app/api?username=Ivez-pop&show_icons=true&count_private=true&include_all_commits=true&theme=github_dark&bg_color=0d1117&text_color=c9d1d9&title_color=3fb950&icon_color=3fb950&hide_border=true" alt="GitHub stats: stars, commits, pull requests, issues, contributions for Ivez-pop" />
       </picture>
+      <br />
+      <img src="https://img.shields.io/badge/Rank-A%2B-3fb950?style=for-the-badge&labelColor=0d1117" alt="Rank A+" />
     </td>
     <td width="50%" align="center">
       <picture>
